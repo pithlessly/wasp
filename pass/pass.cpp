@@ -248,19 +248,19 @@ char VirtinePass::ID = 0;
 static llvm::RegisterPass<VirtinePass> X("CAT", "Homework for the CAT class");
 
 // Next there is code to register your pass to "clang"
-static VirtinePass *_PassMaker = NULL;
-static llvm::RegisterStandardPasses _RegPass1(
-    llvm::PassManagerBuilder::EP_OptimizerLast, [](const llvm::PassManagerBuilder &, llvm::legacy::PassManagerBase &PM) {
-      if (!_PassMaker) {
-        PM.add(_PassMaker = new VirtinePass());
-      }
-    });  // ** for -Ox
-static llvm::RegisterStandardPasses _RegPass2(
-    llvm::PassManagerBuilder::EP_EnabledOnOptLevel0, [](const llvm::PassManagerBuilder &, llvm::legacy::PassManagerBase &PM) {
-      if (!_PassMaker) {
-        PM.add(_PassMaker = new VirtinePass());
-      }
-    });  // ** for -O0
+// static VirtinePass *_PassMaker = NULL;
+// static llvm::RegisterStandardPasses _RegPass1(
+//     llvm::PassManagerBuilder::EP_OptimizerLast, [](const llvm::PassManagerBuilder &, llvm::legacy::PassManagerBase &PM) {
+//       if (!_PassMaker) {
+//         PM.add(_PassMaker = new VirtinePass());
+//       }
+//     });  // ** for -Ox
+// static llvm::RegisterStandardPasses _RegPass2(
+//     llvm::PassManagerBuilder::EP_EnabledOnOptLevel0, [](const llvm::PassManagerBuilder &, llvm::legacy::PassManagerBase &PM) {
+//       if (!_PassMaker) {
+//         PM.add(_PassMaker = new VirtinePass());
+//       }
+//     });  // ** for -O0
 
 
 

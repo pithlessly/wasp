@@ -57,8 +57,8 @@ struct virtine_config {
 
 
 #ifdef __VCC__
-// A virtine is just a function located in a certain segment
-#define virtine __attribute__((section("$__VIRTINE__$"), noinline))
+// A virtine is just a function located in a certain segment and with an attribute
+#define virtine __attribute__((virtine, section("$__VIRTINE__$"), noinline))
 #define virtine_cfg(config) __attribute__((section("$__VIRTINE__cfg=" #config), noinline))
 #define VIRTINE_LINE_CONFIG_NAME(name) "$__VIRTINE__cfg=" #name
 #define virtine_whitelist(wl)                  \

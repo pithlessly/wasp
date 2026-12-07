@@ -41,6 +41,7 @@ include(AddLLVM)
 
 add_llvm_library(VirtinePass MODULE
 	pass/pass.cpp
+	pass/frontend.cpp
 	pass/VirtineCompiler.cpp
 	pass/command.cpp
 	PLUGIN_TOOL
